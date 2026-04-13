@@ -1,26 +1,125 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #0c0a09;
+  --ink-2: #151210;
+  --ivory: #ece3d0;
+  --ivory-dim: #bdb29a;
+  --muted: #7a7060;
+  --gold: #c9a24a;
+  --gold-bright: #e4c37a;
+  --wine: #7a2a36;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-ivory: var(--ivory);
+  --color-gold: var(--gold);
+  --color-wine: var(--wine);
+  --font-serif: var(--font-serif);
+  --font-display: var(--font-display);
+  --font-script: var(--font-script);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html, body {
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: var(--font-serif), "Times New Roman", serif;
+  font-weight: 300;
+  letter-spacing: 0.01em;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Warm film grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 0.95  0 0 0 0 0.85  0 0 0 0.9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
+
+/* Moonlight vignette */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(1200px 700px at 80% -10%, rgba(228, 195, 122, 0.10), transparent 60%),
+    radial-gradient(900px 600px at 10% 110%, rgba(122, 42, 54, 0.14), transparent 60%),
+    radial-gradient(100% 100% at 50% 50%, transparent 60%, rgba(0,0,0,0.55) 100%);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+  to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-10px) rotate(0.5deg); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; }
+  50%      { opacity: 1; }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(201,162,74,0.4), 0 0 40px -10px rgba(201,162,74,0.4); }
+  50%      { box-shadow: 0 0 0 1px rgba(201,162,74,0.7), 0 0 60px -8px  rgba(201,162,74,0.7); }
+}
+
+.rise { opacity: 0; animation: rise 1.2s cubic-bezier(.2,.7,.2,1) forwards; }
+.star { animation: twinkle 3.2s ease-in-out infinite; }
+.float-slow { animation: float-slow 9s ease-in-out infinite; }
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(201, 162, 74, 0.15) 15%,
+    rgba(228, 195, 122, 0.75) 50%,
+    rgba(201, 162, 74, 0.15) 85%,
+    transparent
+  );
+}
+
+.script  { font-family: var(--font-script), cursive; }
+.display { font-family: var(--font-display), serif; letter-spacing: 0.08em; }
+.serif-italic { font-family: var(--font-serif), serif; font-style: italic; }
+
+/* RSVP button */
+.btn-rsvp {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.05rem 2.6rem;
+  color: var(--ivory);
+  background: transparent;
+  border: 1px solid rgba(201,162,74,0.5);
+  font-family: var(--font-display), serif;
+  letter-spacing: 0.42em;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 400ms ease, background 400ms ease, letter-spacing 400ms ease;
+  overflow: hidden;
+}
+.btn-rsvp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 200% at 50% 120%, rgba(228,195,122,0.35), transparent 60%);
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+.btn-rsvp:hover {
+  color: var(--ink);
+  background: var(--gold-bright);
+  letter-spacing: 0.5em;
+}
+.btn-rsvp:hover::before { opacity: 1; }

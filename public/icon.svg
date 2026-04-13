@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0c0a09"/>
+  <g fill="none" stroke="#e4c37a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
+    <!-- big center heart -->
+    <path d="M256 340 C 140 260, 150 150, 220 140 C 255 140, 260 170, 256 200 C 260 170, 300 135, 340 150 C 395 170, 390 260, 256 340 Z"/>
+    <!-- top-left small heart -->
+    <path d="M115 120 C 85 95, 90 70, 110 70 C 120 75, 120 85, 118 95 C 120 85, 135 70, 148 78 C 165 88, 150 115, 115 140 Z" stroke-width="18"/>
+    <!-- top-right small heart -->
+    <path d="M395 100 C 370 80, 375 60, 390 58 C 400 60, 402 72, 400 80 C 402 72, 415 58, 428 65 C 445 75, 430 100, 395 120 Z" stroke-width="18"/>
+    <!-- bottom-left heart -->
+    <path d="M95 400 C 55 365, 62 325, 95 320 C 115 325, 118 345, 115 360 C 118 345, 145 320, 170 330 C 200 345, 185 390, 95 435 Z"/>
+    <!-- bottom-center tiny heart -->
+    <path d="M235 420 C 215 402, 220 385, 235 384 C 243 386, 245 395, 243 402 C 245 395, 258 385, 268 390 C 280 398, 265 418, 235 440 Z" stroke-width="18"/>
+    <!-- bottom-right heart -->
+    <path d="M400 400 C 360 365, 370 325, 400 325 C 420 330, 422 350, 418 365 C 422 350, 450 325, 475 335 C 505 350, 490 395, 400 440 Z"/>
+  </g>
+</svg>
