@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import Music from "./Music";
 // Placeholder hero photograph — replace /public/hero.jpg later and the <img src> below.
 const HERO_IMAGE =
   "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80&auto=format&fit=crop";
@@ -32,6 +33,8 @@ const STARS = [
 export default function Home() {
   return (
     <main className="relative z-10 overflow-hidden">
+      <Music src="/mot-murashkami.mp3" />
+
       {/* ========== Starfield ========== */}
       <div aria-hidden className="pointer-events-none fixed inset-0 z-0">
         {STARS.map((s, i) => (
